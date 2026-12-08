@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import style from './Checkout.module.css';
-import React, { useState } from 'react';
+// import React, { useState } from 'react';
 
 const Checkout = () => {
 
