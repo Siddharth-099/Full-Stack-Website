@@ -5,11 +5,13 @@ import { NavLink } from 'react-router-dom';
 
 import ja from '../assets/bb.png';
 
-const Product2 = () => {
+const Product2 = ({ products }) => {
 
-    const { products } = useContext(myContext);
+    // const { products } = useContext(myContext);
 
-    const fitefilterproduct = products.filter((s) => s.id > 8);
+    // const fitefilterproduct = products.filter((s) => s.id > 8);
+
+    const fitefilterproduct = products;
 
     return (
         <>

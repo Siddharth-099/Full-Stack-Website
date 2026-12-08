@@ -1,5 +1,5 @@
-import axios from 'axios';
-import React, { createContext, useEffect, useState } from 'react'
+import React, { createContext, useEffect, useState } from 'react';
+import axiosInstance from '../api/axiosInstance';
 
 export const myContext = createContext();
 
@@ -7,96 +7,45 @@ const Product = ({ children }) => {
 
     const [products, setProducts] = useState([]);
 
-
-    const URL = "http://localhost:8080/api/products";
-
-
-
     useEffect(() => {
-        axios
-            .get("http://localhost:8080/api/products")
-            .then((response) => {
-                setProducts(response.data);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+
+        const fetchProducts = async () => {
+
+            try {
+
+                const response = await axiosInstance.get(
+                    "/api/products",
+                    {
+                        params: {
+                            page: 0,
+                            size: 100,
+                            sort: "id,asc"
+                        }
+                    }
+                );
+
+                // GET PRODUCTS FROM API
+                setProducts(response.data.content);
+
+                console.log("Products:", response.data.content);
+
+            } catch (error) {
+
+                console.log("Product Fetch Error:", error);
+
+            }
+
+        };
+
+        fetchProducts();
+
     }, []);
 
-    // const data = [
-    //     {
-    //         "id": 1,
-    //         "name": "Faucibus metus blandit",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": null,
-    //         "image": "backpack-1.jpg"
-    //     },
-    //     {
-    //         "id": 2,
-    //         "name": "Fusce egestas odio",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": 5,
-    //         "image": "backpack-2.jpg"
-    //     },
-    //     {
-    //         "id": 3,
-    //         "name": "Efficitur tincidunt ornare",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": 5,
-    //         "image": "backpack-3.jpg"
-    //     },
-    //     {
-    //         "id": 4,
-    //         "name": "Laoreet nisi bibendum",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": null,
-    //         "image": "backpack-4.jpg"
-    //     },
-    //     {
-    //         "id": 5,
-    //         "name": "Vitae augue scelerisque",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": 5,
-    //         "image": "backpack-5.jpg"
-    //     },
-    //     {
-    //         "id": 6,
-    //         "name": "Class aptent taciti sociosqu",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": 4.5,
-    //         "image": "backpack-6.jpg"
-    //     },
-    //     {
-    //         "id": 7,
-    //         "name": "Mauris malesuada odio",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": null,
-    //         "image": "backpack-7.jpg"
-    //     },
-    //     {
-    //         "id": 8,
-    //         "name": "Maecenas varius maximus",
-    //         "category": "Pet",
-    //         "price": 50.00,
-    //         "rating": null,
-    //         "image": "backpack-8.jpg"
-    //     }
-    // ]
-
     return (
-        <>
-            <myContext.Provider value={{ products }} >
-                {children}
-            </myContext.Provider>
-        </>
-    )
-}
+        <myContext.Provider value={{ products }}>
+            {children}
+        </myContext.Provider>
+    );
+};
 
-export default Product
+export default Product;
