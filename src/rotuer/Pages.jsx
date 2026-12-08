@@ -5,10 +5,9 @@ import Homepages from '../pages/Homepages'
 import MyAccount from '../pages/MyAccount'
 import Shop from '../pages/Shop'
 import Navbar from '../components/Navbar'
-import Foot from '../components/Foot'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import Cart from '../pages/Cart'
-
+import Checkout from '../pages/Checkout'
 
 const main = createBrowserRouter([
     {
@@ -39,17 +38,17 @@ const main = createBrowserRouter([
                 path: '/cart',
                 element: <Cart />
             },
+            {
+                path: '/checkout',
+                element: <Checkout />
+            },
         ]
     }
 ])
 
 const Pages = () => {
     return (
-        <>
-            <RouterProvider router={main}>
-
-            </RouterProvider>
-        </>
+        <RouterProvider router={main} />
     )
 }
 
