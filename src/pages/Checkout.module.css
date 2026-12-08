@@ -341,3 +341,82 @@
     }
 
 }
+
+.coupon-section {
+    width: 100%;
+    margin-bottom: 60px;
+}
+
+.coupon-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 10px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+    color: #777;
+}
+
+.coupon-heading button {
+    border: none;
+    background: transparent;
+    color: #f44343;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.coupon-heading button:hover {
+    color: #222;
+}
+
+.coupon-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 2px dashed #ddd;
+    padding: 40px 35px;
+    margin: 35px 5%;
+}
+
+.coupon-form input {
+    flex: 1;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 15px;
+}
+
+.coupon-form button {
+    height: 45px;
+    padding: 0 25px;
+    background: #f44343;
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.coupon-form button:hover {
+    background: #222;
+}
+
+@media (max-width: 576px) {
+    .coupon-form {
+        flex-direction: column;
+        margin: 20px 0;
+        padding: 20px;
+    }
+
+    .coupon-form input,
+    .coupon-form button {
+        width: 100%;
+    }
+
+    .coupon-heading {
+        flex-wrap: wrap;
+    }
+}

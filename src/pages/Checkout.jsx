@@ -2,8 +2,12 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import style from './Checkout.module.css';
+import React, { useState } from 'react';
 
 const Checkout = () => {
+
+    const [showCoupon, setShowCoupon] = useState(false);
+    const [couponCode, setCouponCode] = useState('');
 
     const { cartItems, cartTotal } = useCart();
 
@@ -90,21 +94,50 @@ const Checkout = () => {
 
                     {/* COUPON */}
 
-                    <div className={style.couponBox}>
-                        <span>ⓘ</span>
+                    {/* COUPON SECTION */}
 
-                        HAVE A COUPON?
+                    <div className="coupon-section">
 
-                        <button
-                            type="button"
-                            onClick={() =>
-                                document.getElementById('coupon-form').scrollIntoView({
-                                    behavior: 'smooth'
-                                })
-                            }
-                        >
-                            CLICK HERE TO ENTER YOUR CODE
-                        </button>
+                        <div className="coupon-heading">
+                            <span>ⓘ</span>
+
+                            <span>HAVE A COUPON?</span>
+
+                            <button
+                                type="button"
+                                onClick={() => setShowCoupon(!showCoupon)}
+                            >
+                                CLICK HERE TO ENTER YOUR CODE
+                            </button>
+                        </div>
+
+                        {showCoupon && (
+                            <div className="coupon-form">
+
+                                <input
+                                    type="text"
+                                    placeholder="Coupon code"
+                                    value={couponCode}
+                                    onChange={(e) => setCouponCode(e.target.value)}
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        if (!couponCode.trim()) {
+                                            alert('Please enter coupon code');
+                                            return;
+                                        }
+
+                                        alert('Coupon entered: ' + couponCode);
+                                    }}
+                                >
+                                    APPLY COUPON
+                                </button>
+
+                            </div>
+                        )}
+
                     </div>
 
                     <form onSubmit={handleSubmit}>
