@@ -14,10 +14,19 @@ const Shop = () => {
         try {
 
             const response = await axiosInstance.get(
-                `/ api / products ? page = 0 & size=100 & sort=${sortOrder}`
+                "/api/products",
+                {
+                    params: {
+                        page: 0,
+                        size: 100,
+                        sort: sortOrder
+                    }
+                }
             );
 
             setProducts(response.data.content || []);
+
+            console.log("Products Loaded:", response.data.content);
 
         } catch (error) {
 
