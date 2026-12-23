@@ -14,17 +14,15 @@ const Shop = () => {
         try {
 
             const response = await axiosInstance.get(
-                `/api/products?page=0&size=1000&sort=${sortOrder}`
+                `/ api / products ? page = 0 & size=100 & sort=${sortOrder}`
             );
 
             setProducts(response.data.content || []);
 
         } catch (error) {
 
-            console.log(
-                "Product Fetch Error:",
-                error.response?.data || error.message
-            );
+            console.log("Product Fetch Error:", error);
+            console.log("Response:", error.response?.data);
 
         }
 
