@@ -42,11 +42,11 @@ const Checkout = () => {
         e.preventDefault();
 
         if (!coupon.trim()) {
-            setCouponMessage('Please enter a coupon code.');
+            setCouponMessage("Please enter a coupon code.");
             return;
         }
 
-        setCouponMessage('This coupon code is not valid.');
+        setCouponMessage("This coupon code is not valid.");
     };
 
     const handleSubmit = (e) => {
@@ -96,10 +96,11 @@ const Checkout = () => {
 
                     {/* COUPON SECTION */}
 
-                    <div className="coupon-section">
+                    <div className={style.couponSection}>
 
-                        <div className="coupon-heading">
-                            <span>ⓘ</span>
+                        <div className={style.couponHeading}>
+
+                            <span className={style.couponIcon}>ⓘ</span>
 
                             <span>HAVE A COUPON?</span>
 
@@ -109,33 +110,35 @@ const Checkout = () => {
                             >
                                 CLICK HERE TO ENTER YOUR CODE
                             </button>
+
                         </div>
 
                         {showCoupon && (
-                            <div className="coupon-form">
+
+                            <form
+                                className={style.couponForm}
+                                onSubmit={handleCoupon}
+                            >
 
                                 <input
                                     type="text"
                                     placeholder="Coupon code"
-                                    value={couponCode}
-                                    onChange={(e) => setCouponCode(e.target.value)}
+                                    value={coupon}
+                                    onChange={(e) => setCoupon(e.target.value)}
                                 />
 
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        if (!couponCode.trim()) {
-                                            alert('Please enter coupon code');
-                                            return;
-                                        }
-
-                                        alert('Coupon entered: ' + couponCode);
-                                    }}
-                                >
+                                <button type="submit">
                                     APPLY COUPON
                                 </button>
 
-                            </div>
+                            </form>
+
+                        )}
+
+                        {couponMessage && (
+                            <p className={style.couponMessage}>
+                                {couponMessage}
+                            </p>
                         )}
 
                     </div>
@@ -389,7 +392,7 @@ const Checkout = () => {
                                     </p>
                                 </div>
 
-                                {/* COUPON FORM */}
+                                {/* COUPON FORM
 
                                 <div
                                     className={style.couponForm}
@@ -415,7 +418,7 @@ const Checkout = () => {
                                     {couponMessage && (
                                         <p>{couponMessage}</p>
                                     )}
-                                </div>
+                                </div> */}
 
                                 <p className={style.privacyText}>
                                     Your personal data will be used to process
