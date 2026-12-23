@@ -1,17 +1,19 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import style from './Product2.module.css';
-import { myContext } from '../context/Product';
 import { NavLink } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 import ja from '../assets/bb.png';
 
 const Product2 = ({ products }) => {
 
-    // const { products } = useContext(myContext);
+    const { addToCart } = useCart();
 
-    // const fitefilterproduct = products.filter((s) => s.id > 8);
+    const handleAddToCart = (product) => {
 
-    const fitefilterproduct = products;
+        addToCart(product);
+
+    };
 
     return (
         <>
@@ -27,27 +29,20 @@ const Product2 = ({ products }) => {
 
                                 <li className={style.mainimage}>
 
-                                    {fitefilterproduct.map((ss) => (
+                                    {products.map((ss) => (
 
                                         <div
                                             className={style.kjh}
                                             key={ss.id}
                                         >
 
-                                            {/* =========================
-                                                PRODUCT IMAGE AREA
-                                            ========================== */}
+                                            {/* PRODUCT IMAGE AREA */}
 
                                             <div className={style.productImageArea}>
 
-
-                                                {/* =========================
-                                                    LEFT THUMBNAILS
-                                                ========================== */}
+                                                {/* LEFT THUMBNAILS */}
 
                                                 <div className={style.thumbnails}>
-
-                                                    {/* MAIN PRODUCT IMAGE */}
 
                                                     <div className={style.thumbnailActive}>
                                                         <img
@@ -55,11 +50,6 @@ const Product2 = ({ products }) => {
                                                             alt={ss.name}
                                                         />
                                                     </div>
-
-
-                                                    {/* SECOND IMAGE
-                                                        bb.png
-                                                    */}
 
                                                     <div className={style.thumbnail}>
                                                         <img
@@ -70,10 +60,7 @@ const Product2 = ({ products }) => {
 
                                                 </div>
 
-
-                                                {/* =========================
-                                                    MAIN PRODUCT IMAGE
-                                                ========================== */}
+                                                {/* MAIN PRODUCT IMAGE */}
 
                                                 <div className={style.pp}>
 
@@ -84,10 +71,7 @@ const Product2 = ({ products }) => {
 
                                                 </div>
 
-
-                                                {/* =========================
-                                                    RIGHT SIDE BUTTONS
-                                                ========================== */}
+                                                {/* RIGHT SIDE BUTTONS */}
 
                                                 <div className={style.actions}>
 
@@ -96,7 +80,6 @@ const Product2 = ({ products }) => {
                                                         type="button"
                                                     >
                                                     </button>
-
 
                                                     <button
                                                         className={style.heart}
@@ -107,33 +90,27 @@ const Product2 = ({ products }) => {
 
                                                 </div>
 
-
-                                                {/* =========================
-                                                    ADD TO CART
-                                                ========================== */}
+                                                {/* ADD TO CART */}
 
                                                 <button
                                                     className={style.addCart}
                                                     type="button"
+                                                    onClick={() => handleAddToCart(ss)}
                                                 >
                                                     ADD TO CART
                                                 </button>
 
                                             </div>
 
-
-                                            {/* =========================
-                                                PRODUCT INFORMATION
-                                            ========================== */}
+                                            {/* PRODUCT INFORMATION */}
 
                                             <div className={style.imageinfo}>
 
                                                 <p className={style.pet}>
                                                     <NavLink to="#">
-                                                        Pet
+                                                        {ss.category || 'Pet'}
                                                     </NavLink>
                                                 </p>
-
 
                                                 <h2 className={style.imagetitle}>
                                                     <NavLink to="#">
@@ -141,13 +118,11 @@ const Product2 = ({ products }) => {
                                                     </NavLink>
                                                 </h2>
 
-
                                                 <p className={style.productprice}>
                                                     <span className={style.ppa}>
-                                                        ${ss.price}
+                                                        ${Number(ss.price).toFixed(2)}
                                                     </span>
                                                 </p>
-
 
                                                 {/* RATING */}
 
@@ -160,11 +135,9 @@ const Product2 = ({ products }) => {
                                                             (_, index) => (
 
                                                                 <span key={index}>
-
                                                                     {index < ss.rating
                                                                         ? '★'
                                                                         : '☆'}
-
                                                                 </span>
 
                                                             )
